@@ -57,7 +57,7 @@
 #let xab-helper(
   subject,
   test_name,
-  title: "HELPER",
+  title: "Helper",
   doc_version: "v1.0",
   logo_type: "FULL",
   section_only: false,

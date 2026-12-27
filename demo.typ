@@ -3,7 +3,7 @@
 #show: xab-helper.with(
   "SEW",
   "Template Feature Demo",
-  title: "HELPER",
+  title: "Helper",
   doc_version: "v1.0",
   logo_type: "FULL",
 )
