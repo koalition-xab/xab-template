@@ -57,9 +57,10 @@
 #let xab-helper(
   subject,
   test_name,
-  title: "HELPER",
+  title: "Helper",
   doc_version: "v1.0",
   logo_type: "FULL",
+  section_only: false,
   config: default-config,
   body,
 ) = {
@@ -187,13 +188,15 @@
   // ------------------ HEADER + BODY ------------------
 
   [
-    #page(margin: 0pt)[
-      #header(subject, title, test_name, doc_version, logo_type, config)
-      #block(inset: (top: 1cm, rest: config.margins))[
-        #outline(depth: 3)
+    #if not section_only [
+      #page(margin: 0pt)[
+        #header(subject, title, test_name, doc_version, logo_type, config)
+        #block(inset: (top: 1cm, rest: config.margins))[
+          #outline(depth: 3)
+        ]
       ]
+      #counter(page).update(1)
     ]
-    #counter(page).update(1)
     // Left bar
     #set page(background: {
       align(left)[
@@ -201,20 +204,22 @@
       ]
     })
     #body
-    #pagebreak()
-    = Haftungsausschluss
-    Dieses Dokument wird unter Ausschluss jeglicher Gewährleistung zur Verfügung
-    gestellt. Die Autoren übernehmen keine Haftung für die inhaltliche Richtigkeit,
-    Vollständigkeit oder Aktualität der Informationen. Insbesondere wird keine
-    Garantie für das Erreichen bestimmter Noten oder Prüfungsergebnisse übernommen.
-    Die Nutzung der Inhalte erfolgt auf eigene Gefahr.
+    #if not section_only [
+      #pagebreak()
+      = Haftungsausschluss
+      Dieses Dokument wird unter Ausschluss jeglicher Gewährleistung zur Verfügung
+      gestellt. Die Autoren übernehmen keine Haftung für die inhaltliche Richtigkeit,
+      Vollständigkeit oder Aktualität der Informationen. Insbesondere wird keine
+      Garantie für das Erreichen bestimmter Noten oder Prüfungsergebnisse übernommen.
+      Die Nutzung der Inhalte erfolgt auf eigene Gefahr.
 
-    = Spenden
-    Spenden sind sowohl in bar als auch über PayPal möglich. Barspenden werden bevorzugt, da bei PayPal Gebühren anfallen. Für Barspenden wenden Sie sich bitte an:
-    - Awan Moeez (BHITS)
-    - Fritz Lukas (AHITS)
-    #underline(link("https://www.paypal.com/donate/?hosted_button_id=RUZ6T9W2RK968")[Hier]) finden Sie unsere PayPal-Spendenseite. Der zugehörige QR-Code ist im Anschluss abgebildet.
-    #image("docs/img/xab-donations-qr-code.png", width: 25%)
+      = Spenden
+      Spenden sind sowohl in bar als auch über PayPal möglich. Barspenden werden bevorzugt, da bei PayPal Gebühren anfallen. Für Barspenden wenden Sie sich bitte an:
+      - Awan Moeez (BHITS)
+      - Fritz Lukas (AHITS)
+      #underline(link("https://www.paypal.com/donate/?hosted_button_id=RUZ6T9W2RK968")[Hier]) finden Sie unsere PayPal-Spendenseite. Der zugehörige QR-Code ist im Anschluss abgebildet.
+      #image("docs/img/xab-donations-qr-code.png", width: 25%)
+    ]
   ]
 }
 
